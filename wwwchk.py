@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 from urllib3.exceptions import InsecureRequestWarning
 from concurrent.futures import ThreadPoolExecutor
 from requests import ConnectionError
@@ -130,9 +132,7 @@ def mt_execute(target):
             traceback.print_exc()
             return
 
-
-if __name__ == '__main__':
-
+def main():
     parser = argparse.ArgumentParser(add_help=True, description="")
     parser.add_argument('inputfile', action='store', help='list of ips to check can be formatted as IP or IP:PORT one per line')
     parser.add_argument('-i', action='store', help='Status codes to ignore list seperated by a comma eg 404,503,200')
@@ -160,3 +160,6 @@ if __name__ == '__main__':
     with ThreadPoolExecutor(max_workers=options.threads) as executor:
         for target in target_list:
             executor.submit(mt_execute, target)
+
+if __name__ == '__main__':
+    main()
