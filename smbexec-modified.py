@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 #!/usr/bin/env python
 # Impacket - Collection of Python classes for working with network protocols.
 #
@@ -346,9 +348,7 @@ class RemoteShell(cmd.Cmd):
             print(self.__outputBuffer.decode(CODEC, errors='replace'))
         self.__outputBuffer = b''
 
-
-# Process command-line arguments.
-if __name__ == '__main__':
+def main():
     print(version.BANNER)
 
     parser = argparse.ArgumentParser()
@@ -454,3 +454,7 @@ if __name__ == '__main__':
             traceback.print_exc()
         logging.critical(str(e))
     sys.exit(0)
+
+# Process command-line arguments.
+if __name__ == '__main__':
+    main()
