@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 from datetime import datetime
 import http.client
 import threading
@@ -210,8 +212,8 @@ def parse_hosts_file(hosts_file):  # parse our host file
         hosts = list(set(hosts))  # unique the hosts
         return hosts
 
-if __name__ == '__main__':
-    parser = argparse.ArgumentParser(add_help=True, description='',epilog='Input File Format:\n\n10.0.0.1\n10.0.0.5\n10.0.0.6\n10.200.13.12', formatter_class=RawTextHelpFormatter)
+def main():
+    parser = argparse.ArgumentParser(add_help=True, description='', epilog='Input File Format:\n\n10.0.0.1\n10.0.0.5\n10.0.0.6\n10.200.13.12', formatter_class=RawTextHelpFormatter)
 
     parser.add_argument('-o', '--output', action='store', help='Output file')
     parser.add_argument('-i', '--input', action='store', required=True, help='File that holds ips 1 per line or just the ip')
@@ -225,11 +227,11 @@ if __name__ == '__main__':
     options = parser.parse_args()
     printnlog('Tool is starting...', options.output)
     printnlog('Parsing Scope...', options.output)
-    data = parse_hosts_file(options.input) # parse scope file
+    data = parse_hosts_file(options.input)  # parse scope file
 
     private = False
     public = False
-    for ip in data: # check if there are public and private ips in the scope
+    for ip in data:  # check if there are public and private ips in the scope
         if pub_or_priv(ip) == 'Private':
             private = True
         else:
@@ -239,7 +241,6 @@ if __name__ == '__main__':
         print('WARNING: Your scope contains both public and private IP addresses')
 
     printnlog('Total Hosts: {}'.format(len(data)), options.output)
-
 
     printnlog('Scanner client started...', options.output)
     lock = threading.Lock()
@@ -256,3 +257,6 @@ if __name__ == '__main__':
     WaitCompletion()
 
     printnlog('Done', options.output)
+
+if __name__ == '__main__':
+    main()
