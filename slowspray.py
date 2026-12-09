@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 from impacket.dcerpc.v5 import transport, scmr
 from pebble import ProcessPool
 from impacket import version
@@ -152,8 +154,7 @@ def mt_execute(username, host_ip, passwd, doit):  # multithreading requires a fu
             newtime = currtime + exptime
             print("Hit our max see you in {} mins from {} will resume at {}".format(options.pd, currtime.strftime("%H:%M:%S"), newtime.strftime("%H:%M:%S")))
 
-
-if __name__ == '__main__':
+def main():
     print(datetime.datetime.now().strftime("%D %H:%M:%S"))
     if os.path.isfile('locked-slowspray'):
         os.system('sudo rm locked-slowspray')
@@ -377,3 +378,6 @@ if __name__ == '__main__':
                             print('1')
                             sleep(1)
                             continue
+
+if __name__ == '__main__':
+    main()
