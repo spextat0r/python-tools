@@ -1,4 +1,5 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
+
 # Impacket - Collection of Python classes for working with network protocols.
 #
 # Copyright Fortra, LLC and its affiliated companies
@@ -477,8 +478,7 @@ def mt_execute(ip, uname, passwd, dom, opt):  # multithreading requires a functi
             traceback.print_exc()
         logging.error(e)
 
-# Process command-line arguments.
-if __name__ == '__main__':
+def main():
     # Explicitly changing the stdout encoding format
     if sys.stdout.encoding is None:
         # Output is redirected to a file
@@ -651,3 +651,7 @@ if __name__ == '__main__':
                 continue
             except KeyboardInterrupt as e:
                 continue
+
+# Process command-line arguments.
+if __name__ == '__main__':
+    main()
