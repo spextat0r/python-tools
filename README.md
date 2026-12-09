@@ -1,5 +1,12 @@
 # python-tools
 
+## Installation
+
+
+```bash 
+pipx install git+https://github.com/spextat0r/python-tools.git
+```
+
 ## slowspray.py
 
 slowspray is a Python tool using Impacket to password spray a Windows Domain with a delay to evade being blocked by defenses.
