@@ -1,4 +1,5 @@
-#!pyhton3
+#!/usr/bin/env python3
+
 # VMware Scanner v2.02 - March 2017
 # Written by the.anykey@gmail.com Modified by spextat0r
 #
@@ -219,7 +220,7 @@ def parse_hosts_file(hosts_file):  # parse our host file
         hosts = list(set(hosts))  # unique the hosts
         return hosts
 
-if __name__ == '__main__':
+def main():
     parser = argparse.ArgumentParser(add_help=True, description='',epilog='Input File Format:\n\n10.0.0.1\n10.0.0.5\n10.0.0.6\n10.200.13.12', formatter_class=RawTextHelpFormatter)
 
     parser.add_argument('-o', '--output', action='store', default='vmwarescan.log', help='Output file Default=vmwarescan.log')
@@ -265,3 +266,6 @@ if __name__ == '__main__':
     WaitCompletion()
 
     printnlog('Done', options.output)
+
+if __name__ == '__main__':
+    main()
