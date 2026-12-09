@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # Impacket - Collection of Python classes for working with network protocols.
 #
 # Copyright (C) 2022 Fortra. All rights reserved.
@@ -241,10 +241,7 @@ class RemoteShell():
             print(self.__outputBuffer.decode(CODEC, errors='replace'))
         self.__outputBuffer = b''
 
-
-# Process command-line arguments.
-if __name__ == '__main__':
-
+def main():
     if '-silent' not in str(sys.argv):
         print(version.BANNER)
         print('WARNING: The multiple command at once feature is extremely basic and has no error checking besides preventing overwriting of a mounted network drive')
@@ -353,3 +350,7 @@ if __name__ == '__main__':
             traceback.print_exc()
         logging.critical(str(e))
     sys.exit(0)
+
+# Process command-line arguments.
+if __name__ == '__main__':
+    main()
