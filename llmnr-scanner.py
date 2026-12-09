@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 import concurrent.futures
 import netifaces as ni
 import socket, errno
@@ -96,7 +98,7 @@ def scan_hosts(hosts, output_file, local_ip, threads, debug):
                     log_file.write("No LLMNR response\n\n")
 
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser(description="Check if hosts are running LLMNR.") # argparse
     parser.add_argument("hosts_file", help="Path to a file containing hosts, either as individual IPs or in CIDR notation.")
     parser.add_argument('-ip', action='store', help='Your local ip or interface')
@@ -170,3 +172,6 @@ if __name__ == "__main__":
 
 
     scan_hosts(hosts, args.output_file, local_ip, args.threads, args.debug)
+
+if __name__ == "__main__":
+    main()
