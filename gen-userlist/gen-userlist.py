@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 # Userlist generator that uses SecLists
 
 import argparse
@@ -5,7 +7,7 @@ import string
 import sys
 import os
 
-if __name__ == '__main__':
+def main():
     parser = argparse.ArgumentParser(add_help=True, description="Generates a large list of usernames for kerbrute")
     parser.add_argument('-mode', action='store', default='0', choices=['0', '1', '2', '3'], help='Select which type of username you want 0=First.Last 1==FirstletterLast 2=FirstletterMILast 3=ALL')
     parser.add_argument('-o', default='./usernames.txt', action='store', help='File to output your usernames to. Deafult=./usernames.txt')
@@ -67,3 +69,6 @@ if __name__ == '__main__':
             os.system('mv {}cleaned {}'.format(options.o, options.o))
         else:
             print('WARNING this file is not uniq please sort and unique it')
+
+if __name__ == '__main__':
+    main()
