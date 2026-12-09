@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 # this tool attempts to get a hostname from an IP using several methods that work for most hosts in a Windows environment.
 
 from impacket.smbconnection import SMBConnection
@@ -303,13 +305,11 @@ def parse_hosts_file(hosts_file):  # parse our host file
 
         return hosts
 
-
-if __name__ == '__main__':
+def main():
     parser = argparse.ArgumentParser(add_help=True, description="get that hostname")
     parser.add_argument('target', action='store', help='target ip as a file, ip, or cidr: 10.10.10.10, fileofips, 10.20.1.0/24 any of the 3')
     parser.add_argument('-t', '--threads', action='store', default=5, type=int, help='Number of threads to use. (Default=5)')
     parser.add_argument('-i', action='store', help='Your local ip or interface')
-
 
     if len(sys.argv) == 1:
         parser.print_help()
@@ -317,8 +317,8 @@ if __name__ == '__main__':
 
     options = parser.parse_args()
 
-    local_ip = get_local_ip(options.i) # get our localip
-    hosts = parse_hosts_file(options.target) # get our targetlist
+    local_ip = get_local_ip(options.i)  # get our localip
+    hosts = parse_hosts_file(options.target)  # get our targetlist
     with concurrent.futures.ThreadPoolExecutor(max_workers=options.threads) as executor:
         futures = []
         for host in hosts:
@@ -327,3 +327,6 @@ if __name__ == '__main__':
         for future in concurrent.futures.as_completed(futures):
             result = future.result()
             print(result)
+
+if __name__ == '__main__':
+    main()
