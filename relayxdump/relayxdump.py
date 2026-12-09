@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 # this tool will dump all admin relays lsa secrets and sam
 try:
     from urllib.request import ProxyHandler, build_opener, Request
@@ -116,8 +118,7 @@ def check_uname():
             print('\nEnter your attacker machine username ex. kali (this is where cme or netexec will store your loot in the home dir of whatever username you give ~/.cme/logs)')
             given_username = input('Username: ')
 
-if __name__ == '__main__':
-
+def main():
     if os.geteuid() != 0:
         print("{} Must be run as sudo".format(red_exclm))
         sys.exit(1)
@@ -252,3 +253,6 @@ if __name__ == '__main__':
             print("\nCtrl+c detected: exiting")
             sys.exit(0)
             break
+
+if __name__ == '__main__':
+    main()
