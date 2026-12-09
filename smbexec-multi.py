@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # Impacket - Collection of Python classes for working with network protocols.
 #
 # Copyright (C) 2022 Fortra. All rights reserved.
@@ -298,9 +298,7 @@ def mt_execute(ip):  # multithreading requires a function
         logging.error('{}: {}'.format(ip, str(e)))
         pass
 
-
-# Process command-line arguments.
-if __name__ == '__main__':
+def main():
     print(version.BANNER)
 
     print('WARNING: The multiple command at once feature is extremely basic and has no error checking besides preventing overwriting of a mounted network drive')
@@ -445,3 +443,7 @@ if __name__ == '__main__':
                 continue
             except KeyboardInterrupt as e:
                 continue
+
+# Process command-line arguments.
+if __name__ == '__main__':
+    main()
