@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 from impacket.dcerpc.v5 import transport, epm
 from impacket.dcerpc.v5.rpch import RPC_PROXY_INVALID_RPC_PORT_ERR, RPC_PROXY_CONN_A1_0X6BA_ERR, RPC_PROXY_CONN_A1_404_ERR, RPC_PROXY_RPC_OUT_DATA_404_ERR
 from impacket import uuid
@@ -307,8 +309,7 @@ def scan_for_adcs(ip_to_scan, debug, timeout):
 
     return 1
 
-
-if __name__ == '__main__':
+def main():
     parser = argparse.ArgumentParser(description="Detect ADCS without credentials", formatter_class=argparse.RawTextHelpFormatter, epilog='Accepted IP formats\nSingle: 10.10.10.10\nCidr: 10.10.10.0/24\nSubnet: 10.10.10.0/255.255.255.0\nLine: 10.10.10.0-10.10.11.255\n\nPotential HTTP outputs\nHTTP_ means only an HTTP endpoint was found\nHTTPS_ means only an HTTPS endpoint was found\nHTTP(S)_ means both HTTP and HTTPS endpoints were found\nIf both endpoints are found and their confidences are different it will be formatted as http_confidence/https_confidence')
     parser.add_argument("scope_file", help="Path to a file containing the full scope can be 1 ip per line or 1 cidr per line")
     parser.add_argument("-t", action='store', type=int, default=20, help="Threads to use Default=20")
@@ -352,3 +353,6 @@ if __name__ == '__main__':
 
                 print(f'{gold_plus} {percent}% Complete | ETA: {eta_str}')
                 last_printed = percent
+                
+if __name__ == '__main__':
+    main()
