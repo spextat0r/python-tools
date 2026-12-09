@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 # Super niche edge case I found when building slowspray that allows you to make a kerberos request through a domain joined Windows machine.
 # by authenticating to SMB in this way the Windows machine makes a Kerberos request on your behalf to the dc and will return not a STATUS_LOGON_FAILURE but a Kerberos KDC_ERR_PREAUTH_FAILED if the user exists.
 from __future__ import division
@@ -50,7 +52,7 @@ def mt_execute(username):  # multithreading requires a function
         print(str(e))
 
 
-if __name__ == '__main__':
+def main():
     parser = argparse.ArgumentParser(add_help=True, description="")
     parser.add_argument('-u', action='store', help='Username or path to file containing usernames 1 per line')
     parser.add_argument('-d', action='store', help='FQDN to use')
@@ -97,3 +99,6 @@ if __name__ == '__main__':
                 out = thread_exe.schedule(mt_execute, (username,))
             except Exception as e:
                 print(str(e))
+
+if __name__ == '__main__':
+    main()
