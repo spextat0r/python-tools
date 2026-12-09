@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 import sys, os
 try:
     from passlib.hash import nthash
@@ -5,8 +7,7 @@ except BaseException:
     print('Missing passlib imstall with pip3 install passlib')
     sys.exit(1)
 
-
-if __name__ == '__main__':
+def main():
     if len(sys.argv) < 2 or '-h' in sys.argv or '--help' in sys.argv or '-help' in sys.argv: # input checking
         print('Usage: python3 passwd2ntlm.py \'password\'')
         print('Usage: python3 passwd2ntlm.py password_file.txt')
@@ -24,3 +25,6 @@ if __name__ == '__main__':
     else:
         print('password:nthash')
         print('{}:{}'.format(sys.argv[1], nthash.hash(sys.argv[1])))
+
+if __name__ == '__main__':
+    main()
