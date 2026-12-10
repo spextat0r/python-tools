@@ -349,6 +349,7 @@ class RemoteShell(cmd.Cmd):
         self.__outputBuffer = b''
 
 def main():
+    global CODEC
     print(version.BANNER)
 
     parser = argparse.ArgumentParser()
