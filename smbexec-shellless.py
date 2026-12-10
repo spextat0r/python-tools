@@ -242,6 +242,7 @@ class RemoteShell():
         self.__outputBuffer = b''
 
 def main():
+    global CODEC
     if '-silent' not in str(sys.argv):
         print(version.BANNER)
         print('WARNING: The multiple command at once feature is extremely basic and has no error checking besides preventing overwriting of a mounted network drive')
