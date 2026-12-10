@@ -300,7 +300,7 @@ def mt_execute(ip):  # multithreading requires a function
 
 def main():
     print(version.BANNER)
-
+    global CODEC
     print('WARNING: The multiple command at once feature is extremely basic and has no error checking besides preventing overwriting of a mounted network drive')
 
     parser = argparse.ArgumentParser()
