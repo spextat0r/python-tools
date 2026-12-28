@@ -60,7 +60,7 @@ def do_ip(inpu, local_ip):  # check if the inputted ips are up so we dont scan t
 
     return uphosts
 
-def sendit(username, password, domain, remoteName, remoteHost, hashes=None,aesKey=None, doKerberos=None, kdcHost=None, port=445):
+def sendit(username, password, domain, remoteName, remoteHost, hashes=None,aesKey=None, doKerberos=None, kdcHost=None, port=445, options):
     upasscombo = '{}:{}'.format(username, password)
     if domain == 'localauth':
         domain = remoteHost
@@ -120,7 +120,7 @@ def sendit(username, password, domain, remoteName, remoteHost, hashes=None,aesKe
                     f.write('{} {} {} {}\n'.format(timestamp(), remoteName.ljust(20), upasscombo.ljust(30), "Valid Creds"))
                     f.close()
 
-def mt_execute(username, host_ip, passwd, doit):  # multithreading requires a function
+def mt_execute(username, host_ip, passwd, doit, options):  # multithreading requires a function
     skip = False
     try: # stop lockouts before they get too high
         with open('locked-slowspray', 'r') as f:
@@ -136,7 +136,7 @@ def mt_execute(username, host_ip, passwd, doit):  # multithreading requires a fu
 
     if skip == False:
         try:
-            sendit(username, passwd, options.d, host_ip, host_ip, options.H, None, False, None, int(445))
+            sendit(username, passwd, options.d, host_ip, host_ip, options.H, None, False, None, int(445), options)
         except Exception as e:
             print(str(e))
             if options.o is not None:
@@ -328,7 +328,7 @@ def main():
                             doit = True
 
                         try:
-                            out = thread_exe.schedule(mt_execute, (username,curr_ip,password,doit,), timeout=options.timeout)
+                            out = thread_exe.schedule(mt_execute, (username,curr_ip,password,doit,options,), timeout=options.timeout)
                             doit = False
                         except Exception as e:
                             print(str(e))
@@ -360,7 +360,7 @@ def main():
                     elif count + 1 == options.m and len(password_list) - 1 - password_list[::-1].index(password) != len(password_list) - 1 and len(users_cleaned) - 1 - users_cleaned[::-1].index(username) == len(users_cleaned) - 1:
                         doit = True
                     try:
-                        out = thread_exe.schedule(mt_execute, (username,curr_ip,password,doit,), timeout=options.timeout)
+                        out = thread_exe.schedule(mt_execute, (username,curr_ip,password,doit,options,), timeout=options.timeout)
                         doit = False
                     except Exception as e:
                         print(str(e))
