@@ -60,7 +60,7 @@ def do_ip(inpu, local_ip):  # check if the inputted ips are up so we dont scan t
 
     return uphosts
 
-def sendit(username, password, domain, remoteName, remoteHost, hashes=None,aesKey=None, doKerberos=None, kdcHost=None, port=445, options):
+def sendit(username, password, domain, remoteName, remoteHost, options, hashes=None,aesKey=None, doKerberos=None, kdcHost=None, port=445):
     upasscombo = '{}:{}'.format(username, password)
     if domain == 'localauth':
         domain = remoteHost
@@ -136,7 +136,7 @@ def mt_execute(username, host_ip, passwd, doit, options):  # multithreading requ
 
     if skip == False:
         try:
-            sendit(username, passwd, options.d, host_ip, host_ip, options.H, None, False, None, int(445), options)
+            sendit(username, passwd, options.d, host_ip, host_ip, options, options.H, None, False, None, int(445))
         except Exception as e:
             print(str(e))
             if options.o is not None:
